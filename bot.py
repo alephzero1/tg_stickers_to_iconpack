@@ -299,7 +299,9 @@ def create_dll_from_icons(icons_dir: str, dll_path: str) -> bool:
     # Пересчёт checksum через pefile для максимальной валидности
     try:
         pe = pefile.PE(dll_path)
-        pe.OPTIONAL_HEADER.CheckSum = pe.generate_checksum()
+        header = pe.OPTIONAL_HEADER
+        assert header is not None
+        setattr(header, "CheckSum", pe.generate_checksum)
         pe.write(dll_path)
         pe.close()
     except Exception as e:
@@ -329,6 +331,10 @@ async def cmd_start(message: types.Message):
 
 @dp.message()
 async def handle_sticker_pack(message: types.Message):
+    if message.text is None or message.from_user is None: 
+        await message.answer("Пришлите ссылку на стикерпак текстом")
+        return
+    
     to_parse = message.text.strip()
     pack_name = to_parse.strip().rstrip('/').split('/')[-1]
     user_id = message.from_user.id
@@ -355,10 +361,8 @@ async def handle_sticker_pack(message: types.Message):
         if i % 5 == 0: # Обновляем инфу каждые 5 стикеров
             await status_msg.edit_text(f"🔄 Обработка: {i}/{len(sticker_set.stickers)}")
         file_info = await bot.get_file(sticker.file_id)
-        downloaded_file = await bot.download_file(str(file_info.file_path))
         webp_path = os.path.join(temp_dir, f"sticker_{i}.webp")
-        with open(webp_path, 'wb') as f:
-            f.write(downloaded_file.getvalue())
+        await bot.download_file(str(file_info.file_path), destination=webp_path)
         # Конвертируем в PNG
         png_path = os.path.join(temp_dir, f"sticker_{i}.png")
         if not convert_webp_to_png(webp_path, png_path):
