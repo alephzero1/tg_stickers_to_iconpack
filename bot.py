@@ -10,6 +10,7 @@ from aiogram.filters import Command
 from aiogram.types import FSInputFile
 from PIL import Image
 
+ 
 import uuid
 from dotenv import load_dotenv
 load_dotenv()
