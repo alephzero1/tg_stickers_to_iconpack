@@ -20,8 +20,7 @@ Telegram-бот, который превращает стикерпак в DLL-�
 ## Локальный запуск
 
 ```bash
-git clone https://github.com/USERNAME/REPO.git
-cd REPO
+git clone https://github.com/AlephZero1/tg_stickers_to_iconpack.git
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -47,7 +46,7 @@ python bot.py
 
    | Поле | Значение |
    |---|---|
-   | Git Repo Address | `https://github.com/USERNAME/REPO.git` |
+   | Git Repo Address | `https://github.com/AlephZero1/tg_stickers_to_iconpack.git` |
    | Git Branch | `main` |
    | Auto Update | `1` |
    | User Uploaded Files | `0` |

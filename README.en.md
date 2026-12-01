@@ -22,7 +22,7 @@ The bot's messages are in Russian.
 ## Run locally
 
 ```bash
-git clone https://github.com/USERNAME/REPO.git
+git clone https://github.com/AlephZero1/tg_stickers_to_iconpack.git
 cd REPO
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
@@ -49,7 +49,7 @@ You need a server with a Python egg. Field names may differ between eggs.
 
    | Field | Value |
    |---|---|
-   | Git Repo Address | `https://github.com/USERNAME/REPO.git` |
+   | Git Repo Address | `https://github.com/AlephZero1/tg_stickers_to_iconpack.git` |
    | Git Branch | `main` |
    | Auto Update | `1` |
    | User Uploaded Files | `0` |
