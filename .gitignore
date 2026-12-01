@@ -1,3 +1,4 @@
-__pycache__/bot.cpython-313.pyc
-__pycache__/desktop.ini
-.git.zip
+.env
+.venv/
+__pycache__/
+temp_*/
