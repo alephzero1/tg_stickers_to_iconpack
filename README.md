@@ -1,8 +1,90 @@
+# Sticker → DLL Bot
 
-# Telegram stickers to Windows Icons
+**Русский** | [English](README.en.md)
 
-This is a source code of my project on converting tg stickers to windows icons
-The bot is accessible by this link: [t.me/stickwinpackbot](https://t.me/stickwinpackbot)
-Did you ever wondered about having your favorite telegram **stickers** on your Windows desktop as **folder icons**???
+Telegram-бот, который превращает стикерпак в DLL-файл с иконками Windows.
 
-Well, now you can have them!
+## Возможности
+
+- Принимает ссылку на стикерпак, его название или любой стикер из него
+- Каждая иконка содержит размеры 256, 128, 64, 48, 32 и 16 px
+- Для анимированных и видеостикеров берёт статичное превью (может выглядеть размыто)
+- Неквадратные стикеры вписывает в прозрачный квадрат без растяжения
+
+## Что понадобится
+
+- Python 3.10 или новее
+- Токен бота от [@BotFather](https://t.me/BotFather)
+- Память: рекомендуется от 512 МБ;
+
+## Локальный запуск
+
+```bash
+git clone https://github.com/USERNAME/REPO.git
+cd REPO
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Создайте файл `.env` рядом с `bot.py`:
+
+```
+BOT_TOKEN=ваш_токен
+```
+
+Запустите:
+
+```bash
+python bot.py
+```
+
+## Запуск в Pterodactyl
+
+Нужен сервер с Python-шаблоном (egg). Названия полей в разных шаблонах могут отличаться.
+
+1. Во вкладке **Startup** заполните:
+
+   | Поле | Значение |
+   |---|---|
+   | Git Repo Address | `https://github.com/USERNAME/REPO.git` |
+   | Git Branch | `main` |
+   | Auto Update | `1` |
+   | User Uploaded Files | `0` |
+   | Py file | `bot.py` |
+   | Requirements file | `requirements.txt` |
+
+2. Нажмите **Settings → Reinstall Server**. Перед этим сохраните нужные файлы с сервера.
+3. В **File Manager** создайте `.env` со строкой `BOT_TOKEN=ваш_токен`.
+4. Запустите сервер.
+
+Для приватного форка укажите также Git Username и Git Access Token (достаточно права Contents: Read-only).
+
+## Как пользоваться
+
+1. Отправьте боту ссылку вида `https://t.me/addstickers/PackName` или стикер (затем нажмите «Собрать DLL»).
+2. Скачайте полученный файл и положите туда, откуда не будете его удалять.
+3. Откройте свойства папки или ярлыка → **Сменить значок** → **Обзор** → выберите DLL.
+
+## Структура
+
+| Файл | Назначение |
+|---|---|
+| `bot.py` | Работа с Telegram |
+| `dll_builder.py` | Подготовка иконок и сборка DLL |
+
+## Ограничения
+
+- Одновременно выполняется одна сборка, остальные ждут в очереди
+- Размер отправляемой DLL ограничен 50 МБ
+- Бот рассчитан на небольшое число пользователей: лимитов на пользователя нет
+
+Соблюдайте права авторов стикеров.
+
+## Поддержать проект
+
+Если бот пригодился, поставьте репозиторию ⭐
+
+## Лицензия
+
+[MIT](LICENSE)
